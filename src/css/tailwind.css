@@ -29,13 +29,13 @@
   }
 
   html {
-    @apply scroll-smooth;
+    @apply scroll-smooth scroll-pt-[74px];
     color-scheme: light;
     font-family: "Inter", sans-serif;
   }
 
   body {
-    @apply text-[14px]/normal font-sans bg-background-light text-primary lg:text-base;
+    @apply text-base font-sans bg-background-light text-primary;
   }
 
   [tabindex] {
@@ -47,7 +47,7 @@
   }
 
   a {
-    @apply text-balance break-words text-secondary hover:text-primary no-underline;
+    @apply text-balance break-words text-accent hover:text-accent-deep no-underline;
   }
 
   a,
@@ -88,7 +88,7 @@
   }
 
   h2 {
-    @apply text-4xl/tight;
+    @apply font-display text-3xl/tight font-semibold tracking-[-0.02em] md:text-[34px];
   }
 
   h3 {
@@ -326,6 +326,35 @@
     @apply -translate-y-2 -rotate-45;
   }
 
+  /* Extend the backdrop at the sides of Sam’s 2:3 portrait, keeping the full photo centered. */
+  .team-portrait {
+    position: relative;
+  }
+
+  .team-portrait::before,
+  .team-portrait::after {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    width: calc(100% / 6);
+    background: url("../img/team/samueltalkington.webp") left center / 4000% 100% no-repeat;
+  }
+
+  .team-portrait::before {
+    left: 0;
+    transform: skewY(-12deg);
+    transform-origin: right;
+  }
+
+  .team-portrait::after {
+    right: 0;
+    background-position: right center;
+  }
+
+  .footer-link {
+    @apply mb-3 inline-block text-base hover:underline;
+  }
+
   .section-area {
     @apply relative py-12 md:py-16;
   }
@@ -491,7 +520,7 @@
   }
 
   .eyebrow {
-    @apply font-mono text-xs font-medium tracking-wider text-accent uppercase;
+    @apply font-mono text-[11px] font-medium tracking-[0.12em] text-accent uppercase;
   }
 
   .text-gradient {
